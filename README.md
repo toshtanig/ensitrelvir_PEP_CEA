@@ -9,7 +9,7 @@ This repository contains the fully reproducible Python model for a cost-utility 
 ## Associated manuscript
 
 - **Article title:** Cost-Effectiveness of Ensitrelvir for COVID-19 Post-Exposure Prophylaxis Among High-Risk Household Contacts in Japan: A Model-Based Cost-Utility Analysis
-- **Target journal:** Journal of Medical Virology
+- **Target journal:** Expert Review of Pharmacoeconomics & Outcomes Research (under revision)
 - **Authors:** `Toshibumi Taniguchi, Misuzu Yahaba, Hiroshi Yoshikawa, Hidetoshi Igari, Daisuke Sato`
 - **Affiliations:** `Department of Infectious Diseases, Chiba University Hospital, Chiba, Japan; Kitasato University Graduate School of Medical Sciences, Sagamihara, Japan`
 - **Corresponding author:** `tosh-tanig@chiba-u.jp`
@@ -36,10 +36,17 @@ These values are those in `outputs/tables/` of release v0.3.3. The README packag
 
 ## Additional analyses reported in the journal submission
 
-The robustness analyses of the exploratory immunocompromised joint scenario (Japan-region placebo risk, relative risk 0.24, hospitalization risk 0.00785 x 2.60) are reproduced with `scripts/run_joint_robustness.py` on this main branch, which uses the unchanged version 0.3.3 package; its output is `outputs/tables/joint_scenario_robustness.csv`. The results are reported in Supporting Information S1 (Table S12) of the manuscript. In the probabilistic analysis, the conditional hospitalization risk is sampled from its base-case PERT distribution and multiplied by the fixed multiplier 2.60 (57.2% of 10,000 simulations cost-effective at JPY 5 million/QALY). The v0.3.3 sampler keeps the base-case PERT bounds when only a scenario mode is supplied, so a scenario value outside those bounds would be clipped; the script therefore scales all three PERT values and checks that every sampled scenario value lies within its bounds.
+The robustness analyses of the exploratory immunocompromised joint scenario (Japan-region placebo risk, relative risk 0.24, hospitalization risk 0.00785 x 2.60) are reproduced with `scripts/run_joint_robustness.py` on this main branch, which uses the unchanged version 0.3.3 package; its output is `outputs/tables/joint_scenario_robustness.csv`. The results are reported in the supplementary material (Table S12) of the manuscript. In the probabilistic analysis, the conditional hospitalization risk is sampled from its base-case PERT distribution and multiplied by the fixed multiplier 2.60 (57.2% of 10,000 simulations cost-effective at JPY 5 million/QALY). The v0.3.3 sampler keeps the base-case PERT bounds when only a scenario mode is supplied, so a scenario value outside those bounds would be clipped; the script therefore scales all three PERT values and checks that every sampled scenario value lies within its bounds.
 
 ```bash
 python scripts/run_joint_robustness.py
+```
+
+The scenario analyses added during peer review are reproduced with `scripts/run_revision_analyses.py`, which also uses the unchanged version 0.3.3 package; its output is `outputs/tables/revision_scenarios.csv` (Supplementary Table S15 of the revised manuscript). They cover post-acute QALY loss triangulated from independent sources, infection without the symptomatic endpoint, delay of cases beyond day 10, additional implementation cost, comorbidity-adjusted QALYs lost per death, the attribution of admissions, the hospitalization risk of older adults (alone and combined with the Japan-region attack rates, with a probabilistic analysis), antiviral treatment of breakthrough cases and an exploratory societal-cost threshold. No registered input, model code or base-case result was changed. `scripts/make_figure4_r1.py` redraws Figure 4 from the archived two-way threshold tables and the revision scenario table.
+
+```bash
+python scripts/run_revision_analyses.py
+python scripts/make_figure4_r1.py
 ```
 
 ## Historical documents
